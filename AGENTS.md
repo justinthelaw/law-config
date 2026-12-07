@@ -7,15 +7,12 @@
 
 ## Repo Layout
 
-- `configs/.zshrc`: Zsh entrypoint; auto-loads shared + OS-specific config.
-- `configs/zsh/common.zsh`: shared Zsh behavior for all environments.
-- `configs/zsh/linux.zsh`: Linux-only shell overrides.
-- `configs/zsh/macos.zsh`: macOS-only shell overrides.
-- `configs/.gitconfig`: template global Git config with required placeholder values.
-- `configs/gpg/*`: baseline GPG config snippets for signing setup.
-- `scripts/sanitize-shell-hist`: utility to sanitize shell history files safely.
-- `docs/setup-linux.md` and `docs/setup-macos.md`: environment-specific bootstrap docs.
-- `README.md`: high-level setup and config selection model.
+| Area | Files |
+| --- | --- |
+| Zsh | `configs/.zshrc`: entrypoint; `configs/zsh/common.zsh`: shared settings; `linux.zsh` and `macos.zsh`: OS overrides |
+| Git and GPG | `configs/.gitconfig`: Git template with required placeholders; `configs/gpg/*`: GPG defaults |
+| Shell history | `scripts/sanitize-shell-hist`: in-place cleanup with a backup |
+| Setup | `README.md`: overview; `docs/setup-linux.md` and `docs/setup-macos.md`: OS-specific instructions |
 
 ## Scripts
 
@@ -36,11 +33,16 @@
 - Do not commit secrets, personal tokens, or host-specific credentials.
 - Preserve the repository's MIT license.
 
-## Quick Validation
+## Quick validation
 
 - Shell syntax check: `bash -n scripts/sanitize-shell-hist`
 - Optional smoke test: run script against a temp copy of a history file, not your only live history file.
 - Run the [contribution checks](docs/CONTRIBUTING.md#validation), including shell syntax checks and helper tests.
+
+## Documentation style
+
+- Put any prose introduction at the top of its section and limit it to 2–3 sentences. Prefer bullets for steps or facts, tables for comparisons, and Mermaid for flows or relationships.
+- Keep commands, test cases, and examples intact. Remove repetition, preserve useful detail, and use consistent, descriptive headings.
 
 ## PR validation
 
