@@ -1,6 +1,8 @@
 # macOS Setup
 
-## Base Packages
+## Base packages
+
+Install the shared tools with Homebrew.
 
 ```bash
 brew install --cask brave-browser tailscale-app
@@ -12,7 +14,7 @@ brew install git gnupg go uv
 - Go docs: <https://go.dev/doc/install>
 - Node/NVM docs: <https://github.com/nvm-sh/nvm>
 
-## Clone the Repository
+## Clone the repository
 
 ```bash
 mkdir -p ~/Repos
@@ -20,14 +22,14 @@ git clone https://github.com/justinthelaw/law-config.git ~/Repos/law-config
 cd ~/Repos/law-config
 ```
 
-## Python via uv (Preferred)
+## Python via uv (preferred)
 
 ```bash
 uv python install 3.15
 uv python pin --global 3.15
 ```
 
-Use `uv venv` inside projects, not this configuration repository.
+- Use `uv venv` inside projects, not this configuration repository.
 
 ## Node.js via nvm
 
@@ -44,9 +46,9 @@ node -v
 npm -v
 ```
 
-Keep nvm's default HTTPS mirrors unless a trusted internal mirror is required.
+- Keep nvm's default HTTPS mirrors unless a trusted internal mirror is required.
 
-## GPG Configuration
+## GPG configuration
 
 ```bash
 mkdir -p ~/.gnupg
@@ -58,7 +60,7 @@ done
 chmod 700 ~/.gnupg
 ```
 
-## Container and Registry Tooling
+## Container and registry tooling
 
 ### Install Rancher Desktop
 
@@ -66,13 +68,13 @@ chmod 700 ~/.gnupg
 brew install --cask rancher
 ```
 
-Launch Rancher Desktop once and complete its setup before using `docker`.
+- Launch Rancher Desktop once and complete setup before using `docker`.
 
-### Registry Login
+### Registry login
 
 ```bash
 docker login ghcr.io
 docker login
 ```
 
-Use a personal access token and keep a configured credential store enabled; see the [Docker login documentation](https://docs.docker.com/reference/cli/docker/login/).
+- Use a personal access token and keep a [Docker credential store](https://docs.docker.com/reference/cli/docker/login/) enabled.

@@ -1,6 +1,8 @@
 # Linux Setup
 
-## Base Packages
+## Base packages
+
+Install core packages and virtualization tooling first.
 
 ```bash
 sudo apt-get update
@@ -11,14 +13,15 @@ sudo apt-get -y install build-essential libssl-dev zlib1g-dev \
 sudo apt-get -y install libvirt-daemon-system libvirt-clients qemu-kvm qemu-utils ovmf
 ```
 
-For graphical virtual-machine management on a desktop host, install
-`virt-manager` separately:
+### Optional desktop VM manager
+
+Install `virt-manager` only if you need graphical VM management.
 
 ```bash
 sudo apt-get -y install virt-manager
 ```
 
-## Clone the Repository
+## Clone the repository
 
 ```bash
 mkdir -p ~/Repos
@@ -26,7 +29,7 @@ git clone https://github.com/justinthelaw/law-config.git ~/Repos/law-config
 cd ~/Repos/law-config
 ```
 
-## GPG Configuration
+## GPG configuration
 
 ```bash
 mkdir -p ~/.gnupg
@@ -38,14 +41,16 @@ done
 chmod 700 ~/.gnupg
 ```
 
-## Container, GPU, and Network Tooling
+## Container, GPU, and network tooling
 
-- Docker Engine install: <https://docs.docker.com/engine/install/ubuntu/>
-- CUDA install: <https://developer.nvidia.com/cuda-downloads>
-- NVIDIA Container Toolkit install: <https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html>
-- Tailscale install: <https://tailscale.com/download/linux>
+Set up the official package repositories before installing the packages.
 
-Run the official Docker, CUDA, NVIDIA Container Toolkit, and Tailscale repository setup steps before installing the packages below.
+| Tool | Repository setup |
+| --- | --- |
+| Docker Engine | [Ubuntu installation](https://docs.docker.com/engine/install/ubuntu/) |
+| CUDA | [CUDA downloads](https://developer.nvidia.com/cuda-downloads) |
+| NVIDIA Container Toolkit | [Installation guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) |
+| Tailscale | [Linux installation](https://tailscale.com/download/linux) |
 
 ```bash
 sudo apt-get -y install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
@@ -58,26 +63,28 @@ sudo tailscale login
 sudo tailscale up
 ```
 
-## Dev Tools
+## Developer tools
 
 - Python (uv) docs: <https://docs.astral.sh/uv/getting-started/installation/>
 - Go install docs: <https://go.dev/doc/install>
 - Node/NVM docs: <https://github.com/nvm-sh/nvm>
 
-## Python via uv (Preferred)
+## Python via uv (preferred)
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-After opening a new shell:
+### Configure Python
+
+Open a new shell, then run:
 
 ```bash
 uv python install 3.15
 uv python pin --global 3.15
 ```
 
-Use `uv venv` inside projects, not this configuration repository.
+- Use `uv venv` inside projects, not this configuration repository.
 
 ## Node.js via nvm
 
@@ -94,13 +101,14 @@ node -v
 npm -v
 ```
 
-Keep nvm's default HTTPS mirrors unless a trusted internal mirror is required.
+- Keep nvm's default HTTPS mirrors unless a trusted internal mirror is required.
 
-## Registry Login
+## Registry login
 
 ```bash
 docker login ghcr.io
 docker login
 ```
 
-Before using Docker without `sudo`, follow Docker's [post-install steps](https://docs.docker.com/engine/install/linux-postinstall/). Use a personal access token on headless systems and configure a Docker credential store so credentials are not left base64-encoded in `~/.docker/config.json`; see the [Docker login documentation](https://docs.docker.com/reference/cli/docker/login/).
+- To use Docker without `sudo`, follow Docker's [post-install steps](https://docs.docker.com/engine/install/linux-postinstall/).
+- On headless systems, use a personal access token and a [Docker credential store](https://docs.docker.com/reference/cli/docker/login/). Without a store, credentials are saved base64-encoded in `~/.docker/config.json`.

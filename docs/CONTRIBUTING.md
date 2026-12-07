@@ -14,8 +14,8 @@ for file in configs/.zshrc configs/zsh/*.zsh; do zsh -n "$file" || exit $?; done
 uv run --python 3.15 python -m unittest discover -s tests -v
 ```
 
-Use stable hook tags and run both stages before changing revisions.
-Verify documentation links and command examples.
+- Use stable hook tags and run both stages before changing revisions.
+- Verify documentation links and command examples.
 
 ## Pre-commit
 
@@ -32,6 +32,8 @@ Open a new shell, then install the hooks:
 pre-commit install --hook-type pre-commit --hook-type pre-push
 ```
 
-## Pull Requests
+## Pull requests
 
-Explain the change, Linux/macOS impacts, and validation results, including manual checks.
+- Summarize the change and any Linux or macOS impact.
+- List CI and manual validation results.
+- Follow the [PR validation](../AGENTS.md#pr-validation) and [documentation style](../AGENTS.md#documentation-style) rules.
