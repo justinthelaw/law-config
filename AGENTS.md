@@ -41,3 +41,9 @@
 - Shell syntax check: `bash -n scripts/sanitize-shell-hist`
 - Optional smoke test: run script against a temp copy of a history file, not your only live history file.
 - Run the [contribution checks](docs/CONTRIBUTING.md#validation), including shell syntax checks and helper tests.
+
+## PR validation
+
+- Watch required CI on the latest PR commit. Diagnose and fix failures; rerun checks until green. Never bypass or weaken a check to get a pass.
+- Run Codex Code Review on the latest commit. Fix valid P0/P1 findings and rerun review until none remain. For an invalid finding, reply with the evidence and rationale, then resolve the thread.
+- After authorization to merge, use a signed squash commit on `main`. PR commits may be unsigned; verify the squash signature and post-merge CI.
