@@ -157,11 +157,11 @@ due. Run this once until I approve a schedule.
 
 ```mermaid
 flowchart TD
-    A[Read through the cutoff and keep gaps pending] --> B[Skip revisions already reported]
+    A[Read through the cutoff and keep gaps pending] --> B[Skip revisions reported or pending delivery]
     B --> C{Material change or report due?}
     C -->|Yes| D[Draft a private report with evidence and gaps]
-    C -->|No| E{Unread ranges or unresolved saves?}
-    E -->|Yes| F[Report what remains pending]
+    C -->|No| E{Any gaps or unresolved saves or deliveries?}
+    E -->|Yes| F[Flag pending work in chat]
     E -->|No| G[Stay quiet]
 ```
 
