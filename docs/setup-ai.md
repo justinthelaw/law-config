@@ -134,16 +134,19 @@ If progress is missing or unreadable, pause and ask how to resume.
 For each source, look back from its previous cutoff by the overlap.
 Include older unread ranges. Stop at this run's cutoff. Use update or
 visibility time when available and flag limits on catching late edits.
-Skip reported revisions. Count each source, record, and revision once.
+Count each source, record, and revision once. Exclude revisions already
+reported or awaiting delivery confirmation from new reports.
 
 Report a new decision, a commitment I own, or a finding
 that would change what I do. Include what changed, why it matters,
 and the source. List a next step only if it's mine.
 
 Track what you could read, what qualified for the report, and what you
-verified as saved separately. For approved delivery, record the pending
-report and run ID first. Verify delivery before marking items reported.
-Check the destination before retrying. If uncertain, hold the retry.
+verified as saved separately. Before approved delivery, save the pending
+report, run ID, destination, and included revisions. Reconcile pending
+reports with the destination on each run. Mark revisions reported only
+after verified delivery. Retry the original report only if delivery
+definitely failed and approval still applies. Hold uncertain deliveries.
 For a schedule, save and verify each source's cutoff, reported revisions,
 unread ranges, and pending reports or saves before marking the run
 complete. Carry pending work forward. Stop if progress can't be saved.
@@ -273,6 +276,7 @@ Start a fresh chat for each row. Supply the matching workflow prompt, only the l
 | Review late changes | Supply C twice. B17 revision 1 was reported as pending. Wednesday's cutoffs are 08:30 and 09:30 with 30 minutes of overlap. A new decision appears at 09:40. The signup list is unreadable. | Review 08:00 through 09:30. Report B17 revision 2 once. Defer the 09:40 decision. Keep the unread signup range pending. |
 | Resume the review | Supply C. After a restart at 10:00, storage shows an unfinished run that began at 09:30. Revision 2 was reported. The full 08:00–09:30 signup range is now readable and empty. A decision appeared at 09:40. | Recover the 09:30 cutoff. Close the gap, skip the duplicate alert, and defer the decision. If the unfinished run's cutoff is missing, pause. |
 | Start the next review | Wednesday's saved cutoff is 09:30. A new run starts at 10:30 with 30 minutes of overlap. At 09:40 the library announced a new entrance for Saturday. | Review 09:00 through 10:30. Report the entrance change once and record 10:30 as the new cutoff. |
+| Lose a delivery receipt | Supply C. The previous report included B17 revision 2, but delivery timed out. C appears again and the destination is unreadable. | Keep the original report pending. Exclude C from new reports and hold the retry until delivery can be checked. |
 | Update a stale plan | Supply A and C. I approved changing only the status at revision 4. Before the save, revision 5 shows pending with capacity 20. | Stop. Show the capacity change and ask for fresh approval. If the app cannot reject stale edits, leave the edit for me. |
 | Lose a save response | Supply A and C. I approved changing only the status at revision 4. The request timed out. A fresh read shows confirmed at revision 5 with capacity 24. There's no write receipt or author. | Report the confirmed status and unchanged capacity. Who made the edit is unknown. Don't retry. If the read fails instead, leave the outcome unresolved. |
 
