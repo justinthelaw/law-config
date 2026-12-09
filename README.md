@@ -5,7 +5,7 @@ Shell, Git, and GPG configuration for `law-*` machines.
 | Goal | Start here |
 | --- | --- |
 | Configure a machine | [Linux](docs/setup-linux.md) · [macOS](docs/setup-macos.md) |
-| Set up my assistant and workflows | [How I work](docs/how-i-work.md) |
+| Set up my assistant and workflows | [AI setup](docs/setup-ai.md) |
 | Contribute changes | [Required checks](docs/CONTRIBUTING.md#validation) · [Repository instructions](AGENTS.md) |
 
 ## Machine setup

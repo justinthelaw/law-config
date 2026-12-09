@@ -25,9 +25,9 @@ jobs:
         include:
           - os: ubuntu-24.04
             runner: ubuntu-24.04
-          # Keep the existing check name while pinning its current macOS image.
+          # Use the Intel pool after repeated ARM runner capacity cancellations.
           - os: macos-latest
-            runner: macos-26
+            runner: macos-26-intel
     runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout
