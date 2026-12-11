@@ -45,9 +45,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
-          # Node 26 entered active LTS on October 28, 2026.
-          # https://github.com/nodejs/Release/blob/main/schedule.json
-          node-version: "26"
+          # Pin the security release so runners cannot reuse an older Node 26 cache.
+          node-version: "26.15.0"
 
       # Pin the latest stable npm security patch.
       - name: Update npm
