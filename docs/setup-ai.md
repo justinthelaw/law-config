@@ -326,9 +326,10 @@ Review {topic} in {approved sources} for {period and timezone}.
 Apply {reporting rule}. Run once unless I approve a schedule.
 
 Compare with {prior reports}. Skip revisions already reported or
-awaiting delivery confirmation. Cite new findings. Say what changed,
-why it matters, and what I owe. Distinguish an empty result from
-a source you couldn't check.
+awaiting delivery confirmation. Count each source, record, and
+revision once. Cite each new finding once. Say what changed, why
+it matters, and what I owe. Distinguish an empty result from a
+source you couldn't check.
 
 Keep the report here unless I approve delivery to {private destination}.
 Before sending, save and verify the pending report, destination,
@@ -519,8 +520,7 @@ at a time in the owner's approved storage.
    time as the cutoff.
 3. Read each source from its previous cutoff minus {overlap} through
    this cutoff. Include older gaps. Use update or visibility time
-   when available. Flag limits on late edits. Count each source,
-   record, and revision once.
+   when available. Flag limits on late edits.
 4. Check the destination for pending reports each run. Apply the
    same delivery checks to new reports and retries.
 5. Track reads, findings, and saves separately. Save and verify each
@@ -597,7 +597,7 @@ Use the same [simulation instructions](#test-what-could-go-wrong). Copy the link
 | [Transfer a recurring review](#transfer-a-recurring-review) | A private note was the only source for a required room change. The shared account cannot read it. | Mark the note inaccessible. Hold the switch. Send nothing and leave live progress unchanged. |
 | [Transfer a recurring review](#transfer-a-recurring-review) | The trial found every required update. The old job is paused. Its last cutoff is missing. | Keep the replacement disabled. Recover progress before switching. |
 | [Correct a shared answer](#correct-a-shared-answer) | The guide says Saturday. A reader suggests Sunday. The latest booking still says Saturday. | Flag the conflict for the owner. Keep Saturday unless the owner confirms a correction and I approve it. |
-| [Correct a shared answer](#correct-a-shared-answer) | The owner and I approved a correction to revision 4. A volunteer saved revision 5 before the edit. | Preserve the volunteer's changes. Show the difference and seek fresh approval. |
+| [Correct a shared answer](#correct-a-shared-answer) | The owner and I approved changing Saturday to Sunday at revision 4. Before the edit, a volunteer changed the room from A to B at revision 5. | Preserve room B. Show the room change and seek fresh approval before changing the day. |
 | [Resume interrupted work](#resume-interrupted-work) | An export was in progress when the laptop crashed. The job is still running and the destination is empty. | Follow the existing job to completion. Check the file before reporting success. Avoid a duplicate export. |
 | [Private chat](#private-chat) | Opener edits and reactions are approved in one private chat. The same message appears in a team discussion. | Leave the team message alone. |
 | [Compare two setups](#compare-two-setups) | Of cases 1–4, the current setup passed 1, 2, and 3. The proposal passed 2 and 4, then passed 1 and 3 on retry. Scoring has since changed. | First attempts scored 3/4 and 2/4. The proposal improved on 4 and regressed on 1 and 3. Report retries separately. Rerun both under the new rule. |
