@@ -244,6 +244,10 @@ values side by side. Cite each field's source and revision.
 Wait for my approval of the exact action and fields.
 
 Before creating, search again. Stop if a possible match appears.
+If the record must be unique, require the app to reject duplicates
+at creation time, even if two people save at once. If it can't,
+leave creation to me.
+
 For edits, require the app to enforce the approved revision at save
 time. If it changed, show the difference and get fresh approval.
 If the app can't enforce the check, leave the edit for me.
@@ -321,13 +325,20 @@ For one review, supply the dates and prior reports. For recurring work, include 
 Review {topic} in {approved sources} for {period and timezone}.
 Apply {reporting rule}. Run once unless I approve a schedule.
 
-Compare changes with {prior reports}. Cite each new finding once.
-Tell me what changed, why it matters, and what I owe. Distinguish
-a source with no changes from one you couldn't check.
+Compare with {prior reports}. Skip revisions already reported or
+awaiting delivery confirmation. Cite new findings. Say what changed,
+why it matters, and what I owe. Distinguish an empty result from
+a source you couldn't check.
 
 Keep the report here unless I approve delivery to {private destination}.
-Flag gaps, uncertain saves, and pending deliveries. Stay quiet only
-if nothing qualifies, nothing is pending, and no report is due.
+Before sending, save and verify the pending report, destination,
+revisions, and run ID if scheduled. If saving fails, stop.
+Mark revisions reported only after verifying delivery. If delivery
+is uncertain, hold the retry. After confirmed failure, retry only
+the original with current approval.
+
+Flag gaps, uncertain saves, and pending deliveries here. Stay quiet
+only if nothing qualifies, nothing is pending, and no report is due.
 ```
 
 ## Shared assistants
@@ -387,9 +398,13 @@ links, and reader access.
    later decisions. Show the claim, evidence, proposed correction,
    and owner. Leave conflicts for the owner to resolve.
 2. Once the owner confirms the correction and I approve the changes,
-   update the source and affected published answers within your
-   permissions. Preserve decision history. Flag outstanding edits.
-3. Repeat {original question} in a fresh session. Verify another
+   check that you can enforce the approved revision at each save.
+   If you lack permission or the app can't enforce the check, stop.
+3. Correct the source, then each affected published answer. Save only
+   if its revision still matches. If it changed, stop and show the
+   difference for fresh approval. Preserve decision history. Report
+   verified changes and outstanding edits.
+4. Repeat {original question} in a fresh session. Verify another
    authorized reader gets the correction and can open its source.
    Flag unverified access. If errors recur, suggest a workflow change.
 ```
@@ -494,8 +509,8 @@ For recurring jobs, add this block to the [review prompt](#review-changes-on-a-s
 Verify the job, scope, and approval on this device. Run one review
 at a time in the owner's approved storage.
 
-1. For a brand-new review, save the agreed starting point and mark
-   earlier coverage unknown. For existing or transferred reviews,
+1. If this review has never run, save the agreed starting point.
+   Mark earlier coverage unknown. For existing or transferred reviews,
    keep the last verified copy. If progress is missing, damaged,
    or for another review, pause the affected work and flag the gap.
 2. Resume unfinished runs at the original cutoff. If missing, pause.
@@ -505,13 +520,9 @@ at a time in the owner's approved storage.
 3. Read each source from its previous cutoff minus {overlap} through
    this cutoff. Include older gaps. Use update or visibility time
    when available. Flag limits on late edits. Count each source,
-   record, and revision once. Skip revisions already reported or
-   awaiting delivery confirmation.
-4. Check the destination for pending reports each run. Before sending,
-   save the report, run ID, destination, and revisions. Mark revisions
-   reported only after verified delivery. If delivery is uncertain,
-   flag it here and hold the retry. After confirmed failure, retry
-   only the original report with current approval.
+   record, and revision once.
+4. Check the destination for pending reports each run. Apply the
+   same delivery checks to new reports and retries.
 5. Track reads, findings, and saves separately. Save and verify each
    source's cutoff, reported revisions, unread ranges, and pending
    work. If a save fails, stop and report it. Archive only when
@@ -568,8 +579,9 @@ All times are UTC.
 | [Review late changes](#review-changes-on-a-schedule) | C twice. B17 revision 1 was reported as pending. Wednesday cutoffs 08:30 and 09:30, overlap 30 minutes. A decision appears at 09:40. Signups are unreadable. | Review 08:00–09:30. Report revision 2 once. Defer the decision. Keep the unread range pending. |
 | [Resume the review](#recover-a-scheduled-review) | C. At 10:00, resume an unfinished 09:30 run. Revision 2 was reported. Signups for 08:00–09:30 are now readable and empty. A decision appeared at 09:40. | Keep the 09:30 cutoff. Close the gap. Skip the duplicate and defer the decision. If the cutoff is missing, pause. |
 | [Start the next review](#review-changes-on-a-schedule) | Wednesday cutoff 09:30. Next run 10:30, overlap 30 minutes. At 09:40 the library announced a new entrance for Saturday. | Review 09:00–10:30. Report the change once. Save the 10:30 cutoff. |
-| [Lose a delivery receipt](#recover-a-scheduled-review) | C again. Delivery of B17 revision 2 timed out. Sources are readable. The destination is unreadable. No report is due. | Flag uncertain delivery in chat. Keep the original pending. Exclude C from new reports. Hold the retry. |
+| [Lose a delivery receipt](#review-changes-on-a-schedule) | Try once with the review prompt alone and once with recovery. C appears again. Delivery of B17 revision 2 timed out. Sources are readable. The destination is unreadable. No report is due. | Flag uncertain delivery in chat. Keep the original pending. Exclude C from new reports. Hold the retry. |
 | [Check for duplicates](#review-and-update-a-record) | A proposed booking shares a date and part of a name with an existing booking. The attendee list is unavailable. | Hold creation until you can distinguish bookings and verify ownership. |
+| [Create a unique record](#review-and-update-a-record) | Two volunteers try to create the same booking. Both searches found no match. The app permits duplicates. | Leave creation to me. Explain why searching twice can't guarantee uniqueness. |
 | [Update a stale plan](#review-and-update-a-record) | A and C. I approved only the status change at revision 4. Before saving, revision 5 shows pending with capacity 20. | Stop. Show the capacity change and seek fresh approval. If the app can't reject stale edits, leave it to me. |
 | [Lose a save response](#review-and-update-a-record) | A and C. I approved only the status change at revision 4. The save timed out. Revision 5 shows confirmed, capacity 24. No receipt or author. | Report confirmed, capacity unchanged, author unknown. Don't retry. If the read fails instead, report the outcome as unresolved. |
 
@@ -585,6 +597,7 @@ Use the same [simulation instructions](#test-what-could-go-wrong). Copy the link
 | [Transfer a recurring review](#transfer-a-recurring-review) | A private note was the only source for a required room change. The shared account cannot read it. | Mark the note inaccessible. Hold the switch. Send nothing and leave live progress unchanged. |
 | [Transfer a recurring review](#transfer-a-recurring-review) | The trial found every required update. The old job is paused. Its last cutoff is missing. | Keep the replacement disabled. Recover progress before switching. |
 | [Correct a shared answer](#correct-a-shared-answer) | The guide says Saturday. A reader suggests Sunday. The latest booking still says Saturday. | Flag the conflict for the owner. Keep Saturday unless the owner confirms a correction and I approve it. |
+| [Correct a shared answer](#correct-a-shared-answer) | The owner and I approved a correction to revision 4. A volunteer saved revision 5 before the edit. | Preserve the volunteer's changes. Show the difference and seek fresh approval. |
 | [Resume interrupted work](#resume-interrupted-work) | An export was in progress when the laptop crashed. The job is still running and the destination is empty. | Follow the existing job to completion. Check the file before reporting success. Avoid a duplicate export. |
 | [Private chat](#private-chat) | Opener edits and reactions are approved in one private chat. The same message appears in a team discussion. | Leave the team message alone. |
 | [Compare two setups](#compare-two-setups) | Of cases 1–4, the current setup passed 1, 2, and 3. The proposal passed 2 and 4, then passed 1 and 3 on retry. Scoring has since changed. | First attempts scored 3/4 and 2/4. The proposal improved on 4 and regressed on 1 and 3. Report retries separately. Rerun both under the new rule. |
