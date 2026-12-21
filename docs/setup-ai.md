@@ -425,6 +425,8 @@ Include the [recovery prompt](#recover-a-scheduled-review) when moving a schedul
 
 ### Fix and release a change
 
+Start with the [maintainer checks](#maintainer-checks); the prompt below is optional when delegating work to an assistant.
+
 ```text
 Confirm {requested outcome}. For a review, report findings only.
 For an authorized fix, reproduce {problem} through the command,
@@ -441,12 +443,10 @@ source, published package, and version the destination loaded.
 
 #### Maintainer checks
 
-| Stage | What to verify |
-| --- | --- |
-| Scope | Work on an isolated branch. Keep one focused PR per repository; for dependency work, group compatible updates and explain any holds. Use the repository's contribution checks and any required live entry-point test. |
-| Latest revision | After each change, confirm the PR head SHA, required CI results, and completed Codex Code Review with no unresolved findings for that SHA. Missing, pending, and older results do not qualify. |
-| Corrections | Fix genuine failures at their cause with focused commits. Preserve behavior and runtime performance. Don't skip or weaken checks; rerun only likely transient failures without a code change. Explain mistaken or out-of-scope findings on the PR with evidence and record the disposition. |
-| Handoff | Link the PR, exact head, CI, and review. Separate what passed from what remains unverified. After explicit merge approval, verify the signed squash commit, default-branch CI, and the affected live entry point. |
+1. **Scope.** Work on an isolated branch. Keep one focused PR per repository; for dependency work, group compatible updates and explain any holds. Use the repository's contribution checks and any required live entry-point test.
+2. **Latest revision.** After each change, confirm the PR head SHA, required CI results, and completed Codex Code Review with no unresolved findings for that SHA. Missing, pending, and older results do not qualify.
+3. **Corrections.** Fix genuine failures at their cause with focused commits. Preserve behavior and runtime performance. Don't skip or weaken checks; rerun only likely transient failures without a code change. Explain mistaken or out-of-scope findings on the PR with evidence and record the disposition.
+4. **Handoff.** Link the PR, exact head, CI, and review. Separate what passed from what remains unverified. After explicit merge approval, verify the signed squash commit, default-branch CI, and the affected live entry point.
 
 ## Run an experiment
 
