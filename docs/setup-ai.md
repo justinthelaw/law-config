@@ -444,6 +444,7 @@ source, published package, and version the destination loaded.
 #### Maintainer checks
 
 1. **Scope.** Work on an isolated branch. Keep one focused PR per repository; for dependency work, group compatible updates and explain any holds. Use the repository's contribution checks and any required live entry-point test.
+   Put behavior in its owning module, reuse helpers that fit, keep interfaces narrow, and avoid abstractions for a single use.
 2. **Latest revision.** After each change, confirm the PR head SHA, required CI results, and completed Codex Code Review with no unresolved findings for that SHA. Missing, pending, and older results do not qualify.
 3. **Corrections.** Fix genuine failures at their cause with focused commits. Preserve behavior and runtime performance. Don't skip or weaken checks; rerun only likely transient failures without a code change. Explain mistaken or out-of-scope findings on the PR with evidence and record the disposition.
 4. **Handoff.** Link the PR, exact head, CI, and review. Separate what passed from what remains unverified. After explicit merge approval, verify the signed squash commit, default-branch CI, and the affected live entry point.
