@@ -2,6 +2,12 @@
 
 Branch from `main`; keep changes focused and Linux/macOS behavior separate. See [repository instructions](../AGENTS.md) for agent and PR requirements.
 
+## Find the entry point
+
+Use the [repository map](../AGENTS.md#repository-map) to find the shell startup, helpers, or setup docs. For a startup bug, reproduce from a clean temporary HOME in the mode that fails: interactive startup or the noninteractive environment. For a history bug, use a temporary history file.
+
+Add the regression alongside the behavior it covers in [tests](../tests), then run the checks below.
+
 ## Validation
 
 From the repository root, with [uv](https://docs.astral.sh/uv/getting-started/installation/) and Zsh installed:

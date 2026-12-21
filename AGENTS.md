@@ -2,12 +2,14 @@
 
 Maintain shell, Git, and GPG configuration for `law-*` machines. Read the nearest nested `AGENTS.md` before editing; add one only for directory-specific rules.
 
+## Repository map
+
 | Area | Where to look |
 | --- | --- |
 | Shell startup | `configs/.zshrc`, `configs/zsh/` |
 | Git and GPG | `configs/.gitconfig`, `configs/gpg/` |
 | History helper | `scripts/sanitize-shell-hist`, `tests/` |
-| Setup, checks, and reporting | [README](README.md), [Contributing](docs/CONTRIBUTING.md) |
+| Workstation setup | [Linux](docs/setup-linux.md), [macOS](docs/setup-macos.md) |
 
 ## Constraints
 
