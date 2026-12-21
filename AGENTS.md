@@ -21,7 +21,7 @@ Maintain shell, Git, and GPG configuration for `law-*` machines. Read the neares
 
 ## PR validation
 
-- Use the [contribution checks](docs/CONTRIBUTING.md#validation). After every change, repeat required CI and Codex Code Review until CI is green and Codex explicitly completes with no unresolved findings on the exact current PR head. Silence and results from earlier commits do not count.
-- Fix valid findings and true check failures at the root cause with focused commits. Preserve functionality and runtime performance; do not skip, weaken, or paper over a failure or add needless complexity. Retry only likely transient failures.
-- Reply to mistaken or out-of-scope findings on the PR with evidence and rationale. Resolve the thread or document why no change is appropriate; never ignore a valid issue.
-- After authorization, squash merge with a signed commit to `main`. Verify its signature and post-merge CI.
+- Follow the [shared maintainer playbook](docs/setup-ai.md#fix-and-release-a-change) and [local contribution checks](docs/CONTRIBUTING.md#validation).
+- A PR is ready only when required CI is green and Codex Code Review explicitly completes with no unresolved findings on the exact current PR head.
+- Fix valid findings at the root cause without weakening checks. Address mistaken or out-of-scope findings on the PR with evidence and rationale, then record the disposition.
+- Squash merge to `main` only with explicit approval and a signed commit. Verify its signature and post-merge CI.
