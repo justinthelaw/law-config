@@ -304,12 +304,20 @@ Protect unrelated work. Find the component responsible. Make the smallest
 fix that addresses the cause. Rerun the failing case and one that
 already worked. Check that a partial fix would fail the test.
 
-For a pull request, check the required tests and reviews on the
-current revision after each push. Resolve failures at their source.
+For a pull request, apply the maintainer checks below.
 Merge or publish only with my approval. Verify the required signature
 and checks on the merged revision. For a release, compare the tested
 source, published package, and version the destination loaded.
 ```
+
+#### Maintainer checks
+
+| Stage | What to verify |
+| --- | --- |
+| Scope | Work on an isolated branch. Keep one focused PR per repository; for dependency work, group compatible updates and explain any holds. Use the repository's contribution checks and any required live entry-point test. |
+| Latest revision | After each change, confirm the PR head SHA, required CI results, and completed Codex Code Review with no unresolved findings for that SHA. Missing, pending, and older results do not qualify. |
+| Corrections | Fix genuine failures at their cause with focused commits. Preserve behavior and runtime performance. Don't skip or weaken checks; rerun only likely transient failures without a code change. Explain mistaken or out-of-scope findings on the PR with evidence and record the disposition. |
+| Handoff | Link the PR, exact head, CI, and review. Separate what passed from what remains unverified. After explicit merge approval, verify the signed squash commit, default-branch CI, and the affected live entry point. |
 
 ### Review changes on a schedule
 
