@@ -67,7 +67,6 @@ sudo tailscale up
 
 - Python (uv) docs: <https://docs.astral.sh/uv/getting-started/installation/>
 - Go install docs: <https://go.dev/doc/install>
-- Node/NVM docs: <https://github.com/nvm-sh/nvm>
 
 ## Python via uv (preferred)
 
@@ -88,20 +87,7 @@ uv python pin --global 3.15
 
 ## Node.js via nvm
 
-```bash
-export NVM_DIR="${XDG_CONFIG_HOME:-$HOME/.nvm}"
-[[ -z "${XDG_CONFIG_HOME:-}" ]] || NVM_DIR="$XDG_CONFIG_HOME/nvm"
-PROFILE=/dev/null bash -c 'curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash'
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-nvm install --lts
-nvm alias default 'lts/*'
-nvm use --lts
-npm install --global npm@latest
-node -v
-npm -v
-```
-
-- Keep nvm's default HTTPS mirrors unless a trusted internal mirror is required.
+Follow the shared [Node.js setup](setup-node.md).
 
 ## Registry login
 
