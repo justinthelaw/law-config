@@ -34,7 +34,6 @@ if [[ -z "${NVM_DIR:-}" ]]; then
     fi
 fi
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
 
 _law_path_append_unique "/usr/local/go/bin"
 

@@ -3,6 +3,7 @@
 ####################
 
 source "${LAW_CONFIG_CONFIG_DIR}/zsh/env.zsh"
+[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
 
 # Path to your oh-my-zsh installation.
 export ZSH="${ZSH:-$HOME/.oh-my-zsh}"
