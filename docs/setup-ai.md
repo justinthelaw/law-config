@@ -2,16 +2,20 @@
 
 Paste [my defaults](#set-my-defaults) into a fresh chat. Copy a workflow prompt and replace the fields in braces. To practice without tools, try the [workshop exercise](#run-the-workshop-exercise).
 
-| I want to | Start here |
+## Find a workflow
+
+| Task | Start here |
 | --- | --- |
-| Change devices or accounts | [Setup paths](#choose-a-setup-path) · [Restore tools](#restore-instructions-skills-and-plugins) · [Test a tool](#verify-a-restored-tool) |
-| Restore my preferences | [Local preferences](#optional-local-preferences) · [Writing and diagrams](#writing-and-diagrams) · [Private chat](#private-chat) |
-| Resume work | [Crash or handoff](#resume-interrupted-work) · [Recover a schedule](#recover-a-scheduled-review) |
-| Prepare for a discussion | [Research and draft](#research-and-draft-a-reply) · [Meeting or FAQ](#prepare-for-a-meeting) |
-| Explain a decision | [One-page brief](#make-a-one-page-brief) · [Living brief](#share-a-living-brief) · [System walkthrough](#explain-a-system) |
-| Keep records current | [Record update](#review-and-update-a-record) · [Receipts](#reconcile-receipts) · [Scheduled review](#review-changes-on-a-schedule) |
-| Share responsibility | [Shared assistant](#configure-a-shared-assistant) · [Team guide](#maintain-a-team-guide) · [Corrections](#correct-a-shared-answer) · [Schedule handoff](#transfer-a-recurring-review) |
-| Improve a workflow | [Fix and release](#fix-and-release-a-change) · [Run an experiment](#run-an-experiment) · [Failure cases](#test-what-could-go-wrong) |
+| Set up or restore an assistant | [Setup paths](#choose-a-setup-path) · [Defaults](#set-my-defaults) · [Restore tools](#restore-instructions-skills-and-plugins) · [Verify access](#verify-a-restored-tool) |
+| Adjust personal preferences | [Local preferences](#optional-local-preferences) · [Writing and diagrams](#writing-and-diagrams) · [Private chat](#private-chat) |
+| Research, reply, or prepare | [Research and draft](#research-and-draft-a-reply) · [Meeting or FAQ](#prepare-for-a-meeting) |
+| Brief someone or explain a system | [One-page brief](#make-a-one-page-brief) · [Living brief](#share-a-living-brief) · [System walkthrough](#explain-a-system) |
+| Update a record or reconcile receipts | [Record update](#review-and-update-a-record) · [Conditional save](#example-of-a-conditional-save) · [Receipts](#reconcile-receipts) |
+| Maintain or release a repository | [Fix and release](#fix-and-release-a-change) · [PR checks and signed merge](#maintainer-checks) · [Test repository setup](#test-a-repository-setup) |
+| Share ownership or correct an answer | [Shared assistant](#configure-a-shared-assistant) · [Team guide](#maintain-a-team-guide) · [Corrections](#correct-a-shared-answer) |
+| Run, transfer, or recover recurring work | [Schedule a review](#review-changes-on-a-schedule) · [Transfer a schedule](#transfer-a-recurring-review) · [Recover a schedule](#recover-a-scheduled-review) |
+| Test a workflow or compare setups | [Experiment guide](#run-an-experiment) · [Turn a problem into a test](#turn-a-recurring-problem-into-a-test) · [Compare setups](#compare-two-setups) |
+| Resume work or practice safely | [Resume interrupted work](#resume-interrupted-work) · [Workshop](#run-the-workshop-exercise) · [Failure cases](#test-what-could-go-wrong) · [Access and recovery cases](#check-access-recovery-and-experiments) |
 
 ## Choose a setup path
 
@@ -294,31 +298,6 @@ the itemized entries. Prepare one readable packet for my review.
 Leave submission to me.
 ```
 
-### Fix and release a change
-
-```text
-Confirm {requested outcome}. For a review, report findings only.
-For an authorized fix, reproduce {problem} through the command,
-screen, or API I use. Follow repository instructions and templates.
-Protect unrelated work. Find the component responsible. Make the smallest
-fix that addresses the cause. Rerun the failing case and one that
-already worked. Check that a partial fix would fail the test.
-
-For a pull request, apply the maintainer checks below.
-Merge or publish only with my approval. Verify the required signature
-and checks on the merged revision. For a release, compare the tested
-source, published package, and version the destination loaded.
-```
-
-#### Maintainer checks
-
-| Stage | What to verify |
-| --- | --- |
-| Scope | Work on an isolated branch. Keep one focused PR per repository; for dependency work, group compatible updates and explain any holds. Use the repository's contribution checks and any required live entry-point test. |
-| Latest revision | After each change, confirm the PR head SHA, required CI results, and completed Codex Code Review with no unresolved findings for that SHA. Missing, pending, and older results do not qualify. |
-| Corrections | Fix genuine failures at their cause with focused commits. Preserve behavior and runtime performance. Don't skip or weaken checks; rerun only likely transient failures without a code change. Explain mistaken or out-of-scope findings on the PR with evidence and record the disposition. |
-| Handoff | Link the PR, exact head, CI, and review. Separate what passed from what remains unverified. After explicit merge approval, verify the signed squash commit, default-branch CI, and the affected live entry point. |
-
 ### Review changes on a schedule
 
 For one review, supply the dates and prior reports. For recurring work, include the [recovery prompt](#recover-a-scheduled-review). Before moving a schedule, [rehearse the transfer](#transfer-a-recurring-review).
@@ -441,6 +420,33 @@ Include the [recovery prompt](#recover-a-scheduled-review) when moving a schedul
    the first scheduled run, output, and next starting point. Check
    that the next run advances coverage and retains open gaps.
 ```
+
+## Repository maintenance
+
+### Fix and release a change
+
+```text
+Confirm {requested outcome}. For a review, report findings only.
+For an authorized fix, reproduce {problem} through the command,
+screen, or API I use. Follow repository instructions and templates.
+Protect unrelated work. Find the component responsible. Make the smallest
+fix that addresses the cause. Rerun the failing case and one that
+already worked. Check that a partial fix would fail the test.
+
+For a pull request, apply the maintainer checks below.
+Merge or publish only with my approval. Verify the required signature
+and checks on the merged revision. For a release, compare the tested
+source, published package, and version the destination loaded.
+```
+
+#### Maintainer checks
+
+| Stage | What to verify |
+| --- | --- |
+| Scope | Work on an isolated branch. Keep one focused PR per repository; for dependency work, group compatible updates and explain any holds. Use the repository's contribution checks and any required live entry-point test. |
+| Latest revision | After each change, confirm the PR head SHA, required CI results, and completed Codex Code Review with no unresolved findings for that SHA. Missing, pending, and older results do not qualify. |
+| Corrections | Fix genuine failures at their cause with focused commits. Preserve behavior and runtime performance. Don't skip or weaken checks; rerun only likely transient failures without a code change. Explain mistaken or out-of-scope findings on the PR with evidence and record the disposition. |
+| Handoff | Link the PR, exact head, CI, and review. Separate what passed from what remains unverified. After explicit merge approval, verify the signed squash commit, default-branch CI, and the affected live entry point. |
 
 ## Run an experiment
 
