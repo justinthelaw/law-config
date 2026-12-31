@@ -21,25 +21,9 @@ Install `virt-manager` only if you need graphical VM management.
 sudo apt-get -y install virt-manager
 ```
 
-## Clone the repository
+## Shared machine configuration
 
-```bash
-mkdir -p ~/Repos
-git clone https://github.com/justinthelaw/law-config.git ~/Repos/law-config
-cd ~/Repos/law-config
-```
-
-## GPG configuration
-
-```bash
-mkdir -p ~/.gnupg
-for file in configs/gpg/*.conf; do
-  target="$HOME/.gnupg/$(basename "$file")"
-  [[ -f "$target" ]] && cp "$target" "$target.bak.$(date +%s).$$"
-  install -m 600 "$file" "$target"
-done
-chmod 700 ~/.gnupg
-```
+Follow the [shared machine setup](../README.md#machine-setup) for cloning the repository and configuring Zsh, Git, and GPG. Return here for OS-specific tools.
 
 ## Container, GPU, and network tooling
 

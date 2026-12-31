@@ -1,13 +1,13 @@
 # Set up AI assistants
 
-Paste [my defaults](#set-my-defaults) into a fresh chat. Copy a workflow prompt and replace the fields in braces. To practice without tools, try the [workshop exercise](#run-the-workshop-exercise).
+Apply [my defaults](#set-my-defaults) once per session. Use the [workflow index](#find-a-workflow) to locate and read only the task-relevant sections and linked prerequisites, not the entire guide. Copy the selected prompt and replace the fields in braces; use setup, recovery, and practice sections only when needed.
 
 ## Find a workflow
 
 | Task | Start here |
 | --- | --- |
 | Set up or restore an assistant | [Setup paths](#choose-a-setup-path) · [Defaults](#set-my-defaults) · [Restore tools](#restore-instructions-skills-and-plugins) · [Verify access](#verify-a-restored-tool) |
-| Adjust personal preferences | [Local preferences](#optional-local-preferences) · [Writing and diagrams](#writing-and-diagrams) · [Private chat](#private-chat) |
+| Adjust personal preferences | [Local preferences](#optional-local-preferences) · [Messages and replies](#messages-and-replies) · [Documents and slides](#documents-and-slides) · [Private chat](#private-chat) |
 | Research, reply, or prepare | [Research and draft](#research-and-draft-a-reply) · [Meeting or FAQ](#prepare-for-a-meeting) |
 | Brief someone or explain a system | [One-page brief](#make-a-one-page-brief) · [Living brief](#share-a-living-brief) · [System walkthrough](#explain-a-system) |
 | Update a record or reconcile receipts | [Record update](#review-and-update-a-record) · [Conditional save](#example-of-a-conditional-save) · [Receipts](#reconcile-receipts) |
@@ -79,7 +79,11 @@ Move unwanted files to the system Trash. If unavailable, ask me first.
 
 ### Writing and diagrams
 
-Remove identifying details from writing samples. Use the second prompt for documents and slides.
+Choose the prompt for the intended output.
+
+#### Messages and replies
+
+Remove identifying details from writing samples.
 
 ```text
 Draft {message} for {reader} in {medium} to accomplish {goal}.
@@ -99,6 +103,8 @@ for a reply. Reread the draft in context. Show it here unsent.
 ```
 
 > The signup form says my entry was saved, but I can't see it on the list. Could you check whether it went through before I submit it again?
+
+#### Documents and slides
 
 ```text
 Review {document} from start to finish for {reader's goal}.
@@ -157,7 +163,7 @@ A correct total can hide a broken receipt tool. Try a fictional purchase that ne
 
 ### Research and draft a reply
 
-For a reply, include [my writing preferences](#writing-and-diagrams).
+For a reply, include [my writing preferences](#messages-and-replies).
 
 ```text
 Read {question or thread} and replies. What remains open? Check
@@ -432,7 +438,7 @@ Include the [recovery prompt](#recover-a-scheduled-review) when moving a schedul
 
 ### Fix and release a change
 
-Apply [my defaults](#set-my-defaults) and [writing and documentation standards](#writing-and-diagrams) alongside repository-specific rules. Start with the [maintainer checks](#maintainer-checks). The prompt below is optional when delegating work to an assistant.
+Start with the [maintainer checks](#maintainer-checks). The prompt below is optional when delegating work to an assistant.
 
 ```text
 Confirm {requested outcome}. For a review, report findings only.
@@ -449,6 +455,8 @@ source, published package, and version the destination loaded.
 ```
 
 #### Maintainer checks
+
+Apply [my defaults](#set-my-defaults) and [documentation standards](#documents-and-slides) alongside repository-specific rules.
 
 1. **Scope.** Work on an isolated branch. Keep one focused PR per repository; for dependency work, group compatible updates and explain any holds. Use the repository's contribution checks and any required live entry-point test.
    Put behavior in its owning module, reuse helpers that fit, keep interfaces narrow, and avoid abstractions for a single use.
