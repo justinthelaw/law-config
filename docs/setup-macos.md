@@ -13,13 +13,9 @@ brew install git gnupg go uv
 - Python (uv) docs: <https://docs.astral.sh/uv/getting-started/installation/>
 - Go docs: <https://go.dev/doc/install>
 
-## Clone the repository
+## Shared machine configuration
 
-```bash
-mkdir -p ~/Repos
-git clone https://github.com/justinthelaw/law-config.git ~/Repos/law-config
-cd ~/Repos/law-config
-```
+Follow the [shared machine setup](../README.md#machine-setup) for cloning the repository and configuring Zsh, Git, and GPG. Return here for OS-specific tools.
 
 ## Python via uv (preferred)
 
@@ -33,18 +29,6 @@ uv python pin --global 3.15
 ## Node.js via nvm
 
 Follow the shared [Node.js setup](setup-node.md).
-
-## GPG configuration
-
-```bash
-mkdir -p ~/.gnupg
-for file in configs/gpg/*.conf; do
-  target="$HOME/.gnupg/$(basename "$file")"
-  [[ -f "$target" ]] && cp "$target" "$target.bak.$(date +%s).$$"
-  install -m 600 "$file" "$target"
-done
-chmod 700 ~/.gnupg
-```
 
 ## Container and registry tooling
 
