@@ -432,7 +432,7 @@ Include the [recovery prompt](#recover-a-scheduled-review) when moving a schedul
 
 ### Fix and release a change
 
-Start with the [maintainer checks](#maintainer-checks); the prompt below is optional when delegating work to an assistant.
+Apply [my defaults](#set-my-defaults) and [writing and documentation standards](#writing-and-diagrams) alongside repository-specific rules. Start with the [maintainer checks](#maintainer-checks). The prompt below is optional when delegating work to an assistant.
 
 ```text
 Confirm {requested outcome}. For a review, report findings only.
