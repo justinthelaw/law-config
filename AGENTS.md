@@ -13,6 +13,7 @@ Maintain shell, Git, and GPG configuration for `law-*` machines. Read the neares
 
 ## Constraints
 
+- Apply the [coding-convention default](docs/setup-ai.md#set-my-defaults) when documentation and existing code disagree.
 - Keep OS-specific setup and shell behavior separate. Keep `env.zsh` usable without interactive prompts, plugins, or completion.
 - Keep shell helpers portable across Linux and macOS. Test history edits on a temporary copy and verify the backup.
 - Never commit tokens, machine-specific credentials, or personalized Git config. Regenerate `.zshrc.zwc` only when intentionally recompiling.
